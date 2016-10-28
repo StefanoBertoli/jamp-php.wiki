@@ -87,3 +87,23 @@ $this->dir_web_jamp  = "/~user2/jamp/";
 ## TEST DI VERIFICA
 http://localhost/~user1/jamp/conf/index.php  
 http://localhost/~user2/jamp/conf/index.php
+
+# CONFIGURAZIONE DEI FILE PREIMPOSTATI DI ESEMPI
+
+Gli esempi descrivono in maniera facile ed intuitiva il funzionamento del framework essi vanno scaricati https://github.com/Giampiero77/jamp-examples e copiati sotto la directory examples di JAMP
+Molti degli esempi proposti utilizzano degli oggetti datasouce per connettersi a strutture dati, i parametri di connessione sono definiti nel file _conf/conn.inc.php_. All'interno di questo file ogni riga rappresenta una connessione:  
+```
+<?php 
+// name|engine|database@schema|user|password|port conn6|mysql|localhost@jamp|root|mysqlpassword|3306
+?>
+```
+In questi casi potrebbe essere necessario procedere con una minima e facile opera di configurazione che richiede l'impostazione dei parametri di connessione nel file conf/conn.inc.php e/o l'importazione dei dati stessi. Per maggiore chiarezza possiamo classificare gli esempi in base al tipo di connessione utilizzata.
+Connessioni a files: (xml, csv, record), sono già pronti all'uso perchè puntano a files contenuti all'interno della directory examples/resource.  
+
+Connessione a filesystem: (ftp, ssh,filesystem), configurare solo la stringa connessione.  
+
+Connessione a database: (mysql, mssql, pgsql, ldap, odbc), Le connessioni a database richiedono la configurazione della stringa di connessione e l'importazione dei dati.
+Per la connessione a Mysql importare il file sql examples/resource/mysql.sql, esso creerà un database chiamato "jamp", per l'importazione delle tabelle SQL consigliamo di utilizzare l'applicazione jdbadmin disponibile con il framework nella directory frm.
+Per connessione ad ldap si suppone di avere un rootdn="dc=jamp,dc=it" per importare le entry utilizzare il file examples/resource/jamp.ldif.
+Conclusa l'importazione modificare il file delle connessioni inserendo i corretti parametri di connessione.
+
