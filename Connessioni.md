@@ -1,4 +1,5 @@
-JAMP può interagire con diversi tipi di strutture dati come database, filesystem, file xml, tracciati record, LDAP e altre che verranno sviluppate. Indipendetemente dal tipo di connessione i parametri si impostano all'interno del file conf/conf.inc.php  
+# CONNESSIONI DATASOURCE
+JAMP può interagire con diversi tipi di strutture dati come database, filesystem, file xml, tracciati record, LDAP e altre che verranno sviluppate. Indipendetemente dal tipo di connessione i parametri si impostano all'interno del file _conf/conf.inc.php  _
 Il file è così composto:
 ```
 <?php
@@ -62,3 +63,47 @@ function data_after()
 }
 ?>
 ```
+
+## TIPOLOGIE DI CONNESSIONI
+
+Di seguito sono riportale alcuni esempi di connessioni previste per il salvataggio e la lattura dei dati di JAMP:
+
+Connessione a MYSQL
+```db1|mysql|localhost[@schema]|user|password|3306```
+
+Connessione a PostgreSQL
+```db1|pgsql|localhost[@schema]|user|password|5432```
+
+Connessione a MSSQL
+```db1|mssql|localhost[@schema]|user|password|1433```
+
+Connessione odbc a database tipo Access
+```db1|odbc|Driver={Microsoft Access Driver (*.mdb)};Dbq=@database.mdb|user|password|none```
+(se user e password non settati lasciare i campi vuoti)
+```db1|odbc|Driver={Microsoft Access Driver (*.mdb)};Dbq=@database.mdb||none```
+
+Connessione odbc a database tipo Excel
+```db1|odbc|Driver={Microsoft Excel Driver (*.xls)};DriverId=790;Dbq=filename.xls;DefaultDir=filename.xls||none```
+
+Per maggiori dettagli sulla sintassi relativa alla stringa di connessione odbc
+
+Connessione a LDAP
+```ldap1|ldap|192.168.1.234|cn=admin,dc=jamp,dc=com|password|389```
+
+Connessione SSH. La connessione SSH supporta anche l'autenticazione con chiave pubblica e privata, è sufficiente specificare negli attributi dell'oggetto ds privkeyfile e pubkeyfile i rispettivi percorsi dei files relativi alle chiavi.
+```ssh1|ssh|localhost|user|pwd|22```
+
+Connessione a record il valore 1020 rappresenta la lunghezza del singolo record
+```record1|record|nomefile|1020|none|r```
+
+Connessione ad un file XML
+```xml1|xml|database.xml|none|none|none```
+
+Connessione ad un filesystem
+```filesystem1|filesystem|none|none|none|none```
+
+Connessione ftp
+```ftp1|ftp|localhost|user|pwd|21```
+
+Connessione csv(disponibile dalla versione beta 3.2)
+```csv1|csv|nomefile|none|none|r```
